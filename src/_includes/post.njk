@@ -1,0 +1,15 @@
+---
+layout: base.njk
+---
+<article class="card">
+  <p class="pill">{{ tags | join(", ") }}</p>
+  <h1>{{ title }}</h1>
+  <div class="post-body">
+    {{ content | safe }}
+  </div>
+  <hr />
+  <nav class="grid" style="grid-template-columns:1fr 1fr">
+    <div>{% if prev %}← <a href="{{ prev.url }}">{{ prev.title }}</a>{% endif %}</div>
+    <div style="text-align:right">{% if next %}<a href="{{ next.url }}">{{ next.title }}</a> →{% endif %}</div>
+  </nav>
+</article>

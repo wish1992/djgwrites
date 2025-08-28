@@ -1,0 +1,19 @@
+---
+layout: base.njk
+title: "Prior Works"
+---
+<h1>Prior Works</h1>
+
+<h2 id="poems">Poems</h2>
+<ol>
+  {% for post in collections.poems %}
+    <li><a href="{{ post.url }}">{{ post.data.title }}</a> <span style="color:var(--muted)">— {{ post.date | fmtDate("yyyy") }}</span></li>
+  {% endfor %}
+</ol>
+
+<h2 id="stories">Short Stories</h2>
+<ol>
+  {% for post in collections.stories %}
+    <li><a href="{{ post.url }}">{{ post.data.title }}</a> <span style="color:var(--muted)">— {{ post.date | fmtDate("yyyy") }}</span></li>
+  {% endfor %}
+</ol>

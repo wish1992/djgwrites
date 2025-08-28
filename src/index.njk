@@ -1,0 +1,172 @@
+---
+layout: base.njk
+title: "{{ site.title }}"
+---
+
+<section class="hero">
+  <div class="card">
+    <div class="grid" style="grid-template-columns: 1.2fr .8fr; gap:24px">
+      <div>
+        <div class="pill">Epic Fantasy • Human Hearts</div>
+        <h2 style="margin:.4rem 0; font-size:clamp(2rem,4.5vw,3.2rem)">Character-driven worlds, costly magic, and choices that scar.</h2>
+        <p style="color:var(--muted); max-width:42ch">Welcome! I’m David J Gailey, an author building the Everlands—stories where personal trials collide with high stakes and a touch of wonder.</p>
+        <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:12px">
+          <a class="cta" href="#sample">Read a Sample Chapter</a>
+          <a class="btn" style="border:1px solid rgba(255,255,255,.12); padding:12px 16px; border-radius:12px" href="#works">Explore Works-in-Progress</a>
+          {% if site.enable_serials %}<a class="btn" style="border:1px solid rgba(255,255,255,.12); padding:12px 16px; border-radius:12px" href="#serials">Read the Serials</a>{% endif %}
+        </div>
+        <p style="margin-top:10px"><span class="pill">New</span> The Deceivers of Adolair — First draft nearly complete.</p>
+      </div>
+      <aside class="card" aria-label="Project progress">
+        <strong>Project Progress</strong>
+        <div class="grid" style="gap:12px; margin-top:6px">
+          {% for p in site.progress %}
+          <div>
+            <label style="display:flex; justify-content:space-between; color:var(--muted)"><span>{{ p.name }}</span><span>{{ p.percent }}%</span></label>
+            <div style="height:12px; background:rgba(255,255,255,.08); border-radius:999px; overflow:hidden"><i style="display:block;height:100%;width:{{ p.percent }}%;background:linear-gradient(90deg,var(--accent),#ffd488)"></i></div>
+          </div>
+          {% endfor %}
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="works">
+  <h2>Works-in-Progress</h2>
+  <div class="grid cards">
+    <article class="card">
+      <span class="pill">Series • High Fantasy</span>
+      <h3>The Deceivers of Adolair — Book One</h3>
+      <p>A merchant-born teen discovers a dangerous gift: touch-sight into others’ thoughts that blooms into forbidden shapeshifting. As Houses vie for power and the salt-born magic of Loc Evers awakens, Mryn must decide who he is before others decide for him.</p>
+      <p><a href="#sample">Read a sample</a></p>
+    </article>
+  </div>
+</section>
+
+{% if site.enable_serials %}
+<section id="serials">
+  <h2>Serials</h2>
+  <div class="grid cards">
+    {% if site.enable_autofiction %}
+    <article class="card">
+      <span class="pill">Autofiction • Weekly</span>
+      <h3>{{ site.autofiction_title }}</h3>
+      <p>Interleaving the present with memory—personal, reflective, immediate.</p>
+      <p><a href="/autofiction/">Start here</a> • <a href="/autofiction/#latest">Latest</a></p>
+    </article>
+    {% endif %}
+    {% if site.enable_memoir %}
+    <article class="card">
+      <span class="pill">Memoir • Weekly</span>
+      <h3>{{ site.memoir_title }}</h3>
+      <p>Childhood in Tucson, the push and pull of family, and learning to see clearly.</p>
+      <p><a href="/memoir/">Start here</a> • <a href="/memoir/#latest">Latest</a></p>
+    </article>
+    {% endif %}
+  </div>
+</section>
+{% endif %}
+
+<section id="about">
+  <h2>About</h2>
+  <div class="card">
+    <p>Influenced by Robin Hobb’s character focus and the sweep of classic epic fantasy, my stories chase the moment where internal fault lines meet impossible choices. I’m an active Toastmaster and a relentless reviser.</p>
+  </div>
+</section>
+
+<section id="photos">
+  <h2>Photos</h2>
+  <div class="gallery">
+    <figure>
+      <picture>
+        <source srcset="/assets/img/headshot.webp" type="image/webp">
+        <img src="/assets/img/headshot.jpg" alt="Author headshot" width="1200" height="1500" loading="lazy">
+      </picture>
+      <figcaption>Author headshot</figcaption>
+    </figure>
+    <figure>
+      <picture>
+        <source srcset="/assets/img/desk.webp" type="image/webp">
+        <img src="/assets/img/desk.jpg" alt="Writing desk and notebook" width="1600" height="1067" loading="lazy">
+      </picture>
+      <figcaption>Writing life</figcaption>
+    </figure>
+    <figure>
+      <picture>
+        <source srcset="/assets/img/speaking.webp" type="image/webp">
+        <img src="/assets/img/speaking.jpg" alt="Speaking on stage" width="1600" height="1067" loading="lazy">
+      </picture>
+      <figcaption>Speaking & events</figcaption>
+    </figure>
+  </div>
+</section>
+
+{% if site.enable_speeches %}
+<section id="speeches">
+  <h2>Toastmasters Speeches</h2>
+  <div class="grid cards">
+    {% for post in collections.speeches | slice(0,3) %}
+    <article class="card">
+      <h3><a href="{{ post.url }}">{{ post.data.title }}</a></h3>
+      <p style="color:var(--muted)">{{ post.date | fmtDate("yyyy-MM-dd") }}{% if post.data.description %} — {{ post.data.description }}{% endif %}</p>
+      <p><a href="{{ post.url }}">Read speech</a></p>
+    </article>
+    {% endfor %}
+  </div>
+  <p><a href="/speeches/">See all speeches</a></p>
+</section>
+{% endif %}
+
+{% if site.enable_prior %}
+<section id="prior">
+  <h2>Prior Works</h2>
+  <div class="grid cards">
+    <article class="card">
+      <h3>Poems</h3>
+      <p>A small selection of published or favorite poems.</p>
+      <p><a href="/prior/#poems">Browse poems</a></p>
+    </article>
+    <article class="card">
+      <h3>Short Stories</h3>
+      <p>Shorter fiction pieces and experiments.</p>
+      <p><a href="/prior/#stories">Browse stories</a></p>
+    </article>
+  </div>
+</section>
+{% endif %}
+
+<section id="latest">
+  <h2>Latest</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Featured</h3>
+      <p>“How to Become a Writer” — a 7-minute Toastmasters talk on choosing craft every day.</p>
+      <p><a href="/speeches/how-to-become-a-writer/">Read the speech</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Contact</h2>
+  <div class="card">
+    <p>For rights/press queries or to say hello: <a href="mailto:hello@davidjgailey.com">hello@davidjgailey.com</a></p>
+    {% if site.social %}
+      {% set labels = { 'x':'X', 'instagram':'Instagram', 'youtube':'YouTube', 'tiktok':'TikTok', 'goodreads':'Goodreads', 'substack':'Substack', 'linkedin':'LinkedIn' } %}
+      <p>Find me on
+      {% for name, url in site.social %}
+        {% if url and url != "" %}<a href="{{ url }}" rel="me">{{ labels[name] or name | capitalize }}</a>{% if not loop.last %},{% endif %}{% endif %}
+      {% endfor %}.
+      </p>
+    {% endif %}
+  </div>
+</section>
+
+<section id="sample">
+  <h2>Sample Chapter</h2>
+  <div class="card">
+    <p>Drop a polished excerpt from <em>The Deceivers of Adolair</em> here (1,200–1,800 words). Keep it self-contained; end with a hook and a “Continue reading” link.</p>
+  </div>
+</section>
+
+<hr />

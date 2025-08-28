@@ -1,0 +1,42 @@
+{
+  "title": "David J Gailey \u2014 Author & Storyteller",
+  "author": "David J Gailey",
+  "description": "Character-driven high fantasy. Read a sample chapter, explore works-in-progress, and get updates.",
+  "social": {
+    "x": "https://x.com/MrynAdolair",
+    "instagram": "",
+    "youtube": "",
+    "tiktok": "",
+    "goodreads": "",
+    "substack": ""
+  },
+  "enable_newsletter": false,
+  "enable_podcast": false,
+  "enable_welcome_video": false,
+  "welcome_video_url": "",
+  "enable_events": false,
+  "enable_media_kit": false,
+  "enable_serials": true,
+  "enable_autofiction": true,
+  "enable_memoir": true,
+  "autofiction_title": "Tears of Rain",
+  "memoir_title": "Memoir (Untitled)",
+  "enable_speeches": true,
+  "enable_prior": true,
+  "enable_essays": false,
+  "noindex": true,
+  "progress": [
+    {
+      "name": "The Deceivers of Adolair \u2014 Book One",
+      "percent": 90
+    },
+    {
+      "name": "Tears of Rain \u2014 Serial",
+      "percent": 10
+    },
+    {
+      "name": "Memoir (Untitled) \u2014 Serial",
+      "percent": 10
+    }
+  ]
+}
